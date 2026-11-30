@@ -12,6 +12,16 @@
 .bar label.tog:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .reading{display:block;margin-top:6px;font-family:var(--f-ui);font-size:.95rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--accent)}
 .homes{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.cm{scroll-margin-top:110px;margin-top:40px;display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.cm h2{font-family:var(--f-ui);font-size:1.15rem;margin:0;background:var(--band);padding:8px 14px}
+.cm h3{font-family:var(--f-ui);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 0}
+.cm ul{list-style:none;margin:0;padding:0}
+.cm li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.cm li a{font-family:var(--f-ui);font-weight:700;color:var(--accent);text-decoration:none}
+.cm li a:hover,.cm li a:focus-visible{text-decoration:underline}
+.cm-au{font-family:var(--f-ui);font-size:.9rem;color:var(--muted)}
+.cm li p{margin:4px 0 0}
+.cm-note{font-family:var(--f-ui);font-size:.85rem;color:var(--muted);margin:6px 0 0}
 </style>
 <title>Parashat Vayeshev</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
@@ -71,6 +81,7 @@ footer{margin-top:36px;font-family:var(--f-ui);font-size:.85rem;color:var(--mute
 <nav id="nav" aria-label="Aliyot"></nav><span id="note" hidden>The audio could not be played. Check that the device is not muted and try again.</span></div>
 <div class="heads"><span>Verse</span><span class="pt">Português</span><span class="en">English</span><span class="he" style="font:inherit;letter-spacing:inherit">Hebrew</span><span class="tr" style="font-style:normal">Transliteration</span></div>
 <main id="text"></main>
+<section id="comentarios" class="cm"><h2>Comentários · Baal HaSulam, Rabash, Laitman</h2><ul><li><a href="https://www.kabbalah.info/en/?p=13821" target="_blank" rel="noopener">675. The Quality of Joseph</a> <span class="cm-au">· Rabash</span><p>Parte do comentário de Rashi a 37:1: “Yaʿaqóv quis morar em tranquilidade, e caiu sobre ele a angústia de Yoséf”. O desejo de tranquilidade e o trabalho interior.</p></li><li><a href="https://kabbalah.academy/en/library/sources/articles/2826" target="_blank" rel="noopener">VaYeshev (And Jacob Sat)</a> <span class="cm-au">· Michael Laitman</span><p>Comentário à parashá inteira: a história de Yoséf lida como a correção do ego, juntando a ele a qualidade de doação.</p></li><li><a href="https://kabbalah.academy/en/library/sources/articles/2858" target="_blank" rel="noopener">VaYeshev – Terms</a> <span class="cm-au">· Michael Laitman</span><p>Glossário: Yoséf como Yesod; a túnica de duas faixas e a linha do meio; “Procuro os meus irmãos” (37:16).</p></li><li><a href="https://www.kabbalah.info/en/the-selling-of-joseph/" target="_blank" rel="noopener">The Selling of Joseph</a> <span class="cm-au">· Zohar Ḥadash, Vayeshev</span><p>A venda de Yoséf leva o pacto, a Shekhiná e Yisra'él ao exílio, e já prefigura a redenção e a reconciliação.</p></li></ul><h3>Sobre Yoséf, de outras parashot e festas</h3><ul><li><a href="https://www.kabbalah.info/en/?p=12916" target="_blank" rel="noopener">And You Shall Take You the Fruit of a Citrus Tree</a> <span class="cm-au">· Baal HaSulam, Shamati 102</span><p>Para a noite de Yoséf entre os ushpizín de Sukot: Yoséf sustenta os outros com o fruto que tem; a futura união de Yoséf e Yehudá.</p></li><li><a href="https://www.kabbalah.info/en/and-joseph-knew-his-brothers/" target="_blank" rel="noopener">And Joseph Knew His Brothers</a> <span class="cm-au">· Zohar, Mikets</span><p>A misericórdia de Yoséf, que estava íntegro, diante do julgamento severo dos irmãos.</p></li><li><a href="https://www.kabbalah.info/en/then-joseph-could-not-refrain-himself/" target="_blank" rel="noopener">Then Joseph Could Not Refrain Himself</a> <span class="cm-au">· Zohar, Vayigash</span><p>Yoséf como Yesod, o canal que leva a abundância a Yisra'él.</p></li></ul><p class="cm-note">Textos em inglês nas bibliotecas do kabbalah.info e da Bnei Baruch (kabbalah.academy). Os links abrem em nova aba.</p></section>
 <footer>Hebrew: Westminster Leningrad Codex (Open Scriptures Hebrew Bible), shown with vowels and without cantillation marks. English: Jewish Publication Society, 1917. Portuguese: literal translation from the Hebrew made for this site. Transliteration: Sephardic pronunciation (ḥ = ח, kh = כ, ʿ = ע, ts = צ, q = ק, ' = sounded aleph), with the stressed syllable accented according to the cantillation marks; the divine name is rendered Adonai. <a href="../index.html">All parashot</a> · Aliyah divisions follow the standard full reading. Audio: synthetic voice (israwave, an open-source Hebrew speech model) generated from the Sephardic transliteration shown here; it is read, not chanted.</footer>
 </div>
 <script>
@@ -111,4 +122,6 @@ document.getElementById('c-slow').addEventListener('change',e=>{au.playbackRate=
 t.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;const i=+b.dataset.i,same=cur===i;halt();if(!same)say(i);});
 all.addEventListener('click',()=>{if(chain){halt();return}halt();chain=true;say(pos);});
 label();
+
+nav.insertAdjacentHTML('beforeend','<a href="#comentarios">Comentários</a>');
 </script>
